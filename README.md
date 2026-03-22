@@ -23,19 +23,6 @@ No hallucinations. No outside knowledge. Just your documents.
 
 ---
 
-## 🖥️ Demo Preview
-
-```
-You:  What is the backup schedule for the production server?
-Bot:  According to [server_policy.pdf - Page 4], production servers 
-      are backed up daily at 2:00 AM UTC using incremental snapshots...
-
-You:  What is the capital of France?
-Bot:  I can only answer questions from the IT infrastructure documents.
-```
-
----
-
 ## ⚙️ How It Works — Architecture
 
 ```
@@ -55,21 +42,6 @@ Context + Question → Groq LLM (LLaMA 3.1 8B Instant)
    ↓
 Answer shown in Streamlit UI
 ```
-
----
-
-## 🚀 Key Features
-
-| Feature | Detail |
-|---------|--------|
-| 📄 Multi-PDF Support | Drop any number of PDFs into the folder — all get indexed |
-| ⚡ Incremental Indexing | Only newly added files are processed — existing index is reused |
-| 🔍 Smart Retrieval | Similarity score filtering (≤ 1.2) ensures only relevant chunks are used |
-| 🧠 Groq LLM | LLaMA 3.1 8B Instant via Groq API — fast and free to use |
-| 🗂️ Local Vector Store | FAISS index saved to disk — no need to re-embed on every run |
-| 🚫 Strict Answer Scope | Bot refuses to answer anything outside the documents |
-| 🖥️ Streamlit Frontend | Clean chat interface — no coding needed to use it |
-
 ---
 
 ## 🛠️ Tech Stack
