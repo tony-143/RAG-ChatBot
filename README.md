@@ -1,10 +1,12 @@
-# 🤖 RAG ChatBot — IT Infrastructure Assistant
+# RAG ChatBot — IT Infrastructure Assistant
 
-> A Retrieval-Augmented Generation (RAG) chatbot that answers questions **strictly from your own IT infrastructure documents** — powered by Groq LLM, HuggingFace embeddings, FAISS vector search, and a Streamlit frontend.
+## About This Project
+
+This project was built to explore how RAG can make LLMs useful in enterprise IT environments — where accuracy and staying within the bounds of internal documentation is critical. The strict prompt design and score-filtered retrieval make this a reliable, hallucination-resistant assistant.
 
 ---
 
-Think of it like giving ChatGPT your company's internal manuals — and it will only answer from those, nothing else.
+Think of it like giving AIChatBot your company's internal manuals — and it will only answer from those, nothing else with secure of all your organisation data.
 
 ---
 
@@ -161,7 +163,3 @@ The LLM is given strict instructions:
 - Never use outside knowledge
 
 ---
-
-## About This Project
-
-This project was built to explore how RAG can make LLMs useful in enterprise IT environments — where accuracy and staying within the bounds of internal documentation is critical. The strict prompt design and score-filtered retrieval make this a reliable, hallucination-resistant assistant.
