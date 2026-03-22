@@ -4,10 +4,6 @@
 
 ---
 
-## 📌 What is RAG?
-
-**RAG (Retrieval-Augmented Generation)** is an AI technique where instead of the model answering from general knowledge, it first **searches your own documents** and then generates an answer based only on what it finds there.
-
 Think of it like giving ChatGPT your company's internal manuals — and it will only answer from those, nothing else.
 
 ---
@@ -16,9 +12,9 @@ Think of it like giving ChatGPT your company's internal manuals — and it will 
 
 You upload IT infrastructure PDFs (server guides, network docs, runbooks, etc.) and the chatbot:
 
-- Reads and indexes all your documents automatically
-- Lets you ask questions in plain English
-- Gives accurate answers **only from your documents**
+- First store all chunks of you pdf files data into vectordb
+- Retrive relevent chunks data based user question through embedding model
+- Gives accurate answers **only from your documents** by using grok llm
 - Tells you honestly when the answer is not in the docs
 
 No hallucinations. No outside knowledge. Just your documents.
@@ -91,11 +87,10 @@ Answer shown in Streamlit UI
 ## 📁 Project Structure
 
 ```
-├── Data/                          # Put your IT infrastructure PDFs here
+├── vendor/                          # Put your IT infrastructure PDFs here
 │   └── your_docs.pdf
 ├── pipeline.py                    # Core RAG pipeline (loader, index, retriever, chain)
 ├── app.py                         # Streamlit frontend
-├── infra_vector_db_384/           # Auto-created FAISS index (do not delete)
 ├── processed_files_384.json       # Tracks which PDFs have been indexed
 ├── requirements.txt
 └── README.md
@@ -117,7 +112,7 @@ pip install -r requirements.txt
 ```
 
 ### 3. Add your documents
-Drop your IT infrastructure PDF files into the `Data/` folder.
+Drop your IT infrastructure PDF files into the `vendor/` folder.
 
 ### 4. Set your Groq API key
 Get a free API key from [console.groq.com](https://console.groq.com) and set it:
@@ -167,40 +162,6 @@ The LLM is given strict instructions:
 
 ---
 
-## 💡 Key Design Decisions
-
-**Why Groq?** Groq offers free, extremely fast LLaMA inference — ideal for a chatbot that needs to feel responsive.
-
-**Why `all-MiniLM-L6-v2`?** It runs fully locally (no API cost), is fast, and produces high-quality semantic embeddings for document search.
-
-**Why FAISS over a cloud vector DB?** For a self-contained project with local documents, FAISS is simpler, faster to set up, and has no cost or dependency on external services.
-
-**Why chunk_size=300?** Smaller chunks improve retrieval precision — each chunk covers one specific topic, so the retriever finds exactly what's relevant rather than returning large, noisy passages.
-
----
-
-## 📊 What the Bot Will and Won't Do
-
-| Scenario | Bot Response |
-|----------|-------------|
-| Question answered in documents | Clear answer with source file and page |
-| Question not in documents | "The answer is not available in the provided documentation." |
-| "Who are you?" | "I am an IT Infrastructure assistant..." |
-| Off-topic question (e.g. general knowledge) | "I can only answer questions from the IT infrastructure documents." |
-| Computational question (sum, count, filter) | "This requires processing and is not available in the documentation." |
-
----
-
-## 🔮 Future Improvements
-
-- Add support for `.docx` and `.txt` files alongside PDFs
-- Add source citation highlighting in the Streamlit UI
-- Support multi-turn conversation memory
-- Add a document upload button directly in the UI
-- Deploy on Hugging Face Spaces or Streamlit Cloud
-
----
-
-## 🙋 About This Project
+## About This Project
 
 This project was built to explore how RAG can make LLMs useful in enterprise IT environments — where accuracy and staying within the bounds of internal documentation is critical. The strict prompt design and score-filtered retrieval make this a reliable, hallucination-resistant assistant.
